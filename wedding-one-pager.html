@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chennai IT Groom Shortlist</title>
+  <title>Chennai Nikah Shortlist</title>
   <style>
     :root {
       --bg: #070a11;
@@ -60,7 +60,7 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; padding: 0; }
 
-    /* Modern Frosted Header */
+    /* Modern Frosted Header + Scroll-Collapse (Logo-only mode) */
     .topbar {
       position: sticky;
       top: 0;
@@ -70,6 +70,23 @@
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
+      transition: padding 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .topbar.collapsed {
+      padding: 6px 14px;
+      background: transparent;
+      border-bottom-color: transparent;
+      pointer-events: none;
+    }
+    .topbar.collapsed .brand {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .topbar.collapsed .brand-text,
+    .topbar.collapsed .nav-actions,
+    .topbar.collapsed .filter-panel,
+    .topbar.collapsed .info-popover {
+      display: none !important;
     }
 
     .topbar-inner {
@@ -678,30 +695,101 @@
     .kv-label { font-size: 11px; color: var(--muted); }
     .kv-val { font-weight: 600; }
 
-    /* Password Protection Overlay */
+    /* Detail Hero Carousel */
+    .drawer-carousel-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #070a12;
+      flex-shrink: 0;
+    }
+    .drawer-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .drawer-carousel::-webkit-scrollbar { display: none; }
+    .drawer-slide {
+      min-width: 100%;
+      height: min(460px, 56dvh);
+      scroll-snap-align: start;
+      position: relative;
+    }
+    .drawer-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.65);
+      backdrop-filter: blur(8px);
+    }
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .carousel-dot.active {
+      width: 16px;
+      background: #8b5cf6;
+    }
+
+    /* Password Protection Overlay with Cinematic Back-View Hero */
     .auth-gate {
       position: fixed;
       inset: 0;
       z-index: 250;
-      background: radial-gradient(circle at top, #1e1b4b, #060812 72%);
+      background-color: #060812;
+      background-image:
+        linear-gradient(to right, rgba(6, 8, 18, 0.88) 0%, rgba(12, 16, 36, 0.62) 45%, rgba(6, 8, 18, 0.25) 100%),
+        url("./assets/hero-desktop.jpg");
+      background-size: cover;
+      background-position: right center;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: flex-start;
+      padding: clamp(20px, 6vw, 96px);
+    }
+    @media (max-width: 767px), (max-aspect-ratio: 1/1) {
+      .auth-gate {
+        background-image:
+          linear-gradient(to top, rgba(6, 8, 18, 0.96) 0%, rgba(10, 14, 30, 0.72) 42%, rgba(6, 8, 18, 0.2) 100%),
+          url("./assets/hero-mobile.jpg");
+        background-position: center 22%;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      }
     }
     .auth-gate.hidden { display: none; }
     .auth-card {
       width: min(390px, 100%);
-      background: rgba(20, 28, 45, 0.94);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 20, 38, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(139, 92, 246, 0.28);
       border-radius: 22px;
-      padding: 26px 24px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      padding: 24px 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
       color: #f8fafc;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       text-align: center;
     }
     .auth-input {
@@ -751,8 +839,8 @@
     <form class="auth-card" id="authForm">
       <div class="brand-mark" style="margin:0 auto; width:46px; height:46px; font-size:18px;">M</div>
       <div>
-        <div style="font-size:18px; font-weight:800;">Private Shortlist Access</div>
-        <div style="font-size:12px; color:#94a3b8; margin-top:4px;">Enter password to view the Chennai IT Groom Shortlist</div>
+        <div style="font-size:19px; font-weight:800; letter-spacing:-0.01em;">Chennai Nikah Shortlist</div>
+        <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">Private Family Portal • Enter password to continue</div>
       </div>
       <input class="auth-input" id="authPass" type="password" placeholder="Enter password..." autocomplete="current-password" required />
       <div class="auth-err" id="authErr"></div>
@@ -761,15 +849,15 @@
   </div>
 
   <!-- Top Sticky Navigation -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">M</div>
-        <div style="min-width:0">
-          <div class="brand-title">Chennai IT Groom Shortlist</div>
+      <div class="brand" id="brandHome" title="Tap to expand menu">
+        <div class="brand-mark">N</div>
+        <div class="brand-text" style="min-width:0">
+          <div class="brand-title">Chennai Nikah Shortlist</div>
           <div class="brand-meta">
-            <span class="ver-pill">v1.6</span>
-            <span>Updated 14 Dec 2026, 4:48 PM IST</span>
+            <span class="ver-pill">v1.7</span>
+            <span>Updated 14 Dec 2026, 6:30 PM IST</span>
             <button class="info-icon-btn" id="btnInfo" title="Active Search Criteria & Details">i</button>
           </div>
         </div>
@@ -863,7 +951,7 @@
     <!-- Active Criteria Info Popover (toggled via i button) -->
     <div class="info-popover" id="infoPopover">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <strong style="color:var(--text);">Active Shortlist Criteria & Filter Info (v1.6)</strong>
+        <strong style="color:var(--text);">Active Shortlist Criteria & Filter Info (v1.7)</strong>
         <button class="icon-pill" onclick="document.getElementById('infoPopover').classList.remove('open')" style="height:24px; padding:0 8px; font-size:11px;">Close</button>
       </div>
       <div>
@@ -6929,23 +7017,38 @@
       const p = ACTIVE_PROFILES.find((x) => x.id === id);
       if (!p) return;
       state.activeProfileId = id;
+      if (!history.state || !history.state.drawerOpen) {
+        history.pushState({ drawerOpen: true, id }, "");
+      }
       el("drawerTitle").textContent = `${p.name} (${p.displayId})`;
       updateDrawerFavBtn(id);
       el("drawerFavBtn").onclick = (e) => toggleFavorite(id, e);
 
+      const photos = (Array.isArray(p.photos) && p.photos.length) ? p.photos : [p.photo];
+
       el("drawerBody").innerHTML = `
-        <div style="display:flex; gap:14px; align-items:center;">
-          <img src="${p.photo}" alt="${p.name}"
-               style="width:96px; height:124px; object-fit:cover; object-position:top center; border-radius:14px; border:1px solid var(--border);"
-               onerror="this.style.display='none'" />
+        <div class="drawer-carousel-wrap">
+          <div class="drawer-carousel" id="drawerCarousel">
+            ${photos.map((url, idx) => `
+              <div class="drawer-slide">
+                <img src="${url}" alt="${p.name} photo ${idx + 1}" />
+              </div>
+            `).join("")}
+          </div>
+          <div class="carousel-dots" id="carouselDots">
+            ${photos.map((_, idx) => `<span class="carousel-dot ${idx === 0 ? "active" : ""}"></span>`).join("")}
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
           <div style="min-width:0; flex:1;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
               <span class="match-badge ${matchBadgeClass(p.matchPct)}">${p.matchPct}% Match</span>
               <span class="chip">${p.displayId}</span>
+              <span class="chip">${photos.length} Photo${photos.length > 1 ? "s" : ""}</span>
             </div>
-            <div style="font-size:18px; font-weight:800;">${p.name}</div>
-            <div class="meta-muted">${p.age} yrs • ${p.height} • ${p.community}</div>
-            <div class="meta-muted">${p.location}</div>
+            <div style="font-size:20px; font-weight:800;">${p.name}, ${p.age}</div>
+            <div class="meta-muted">${p.height} • ${p.community} • ${p.location}</div>
           </div>
         </div>
 
@@ -6998,17 +7101,49 @@
         </div>
       `;
 
+      const car = el("drawerCarousel");
+      if (car && photos.length > 1) {
+        car.addEventListener("scroll", () => {
+          const activeIdx = Math.round(car.scrollLeft / car.clientWidth);
+          el("carouselDots")?.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+        });
+      }
+
       el("detailBackdrop").classList.add("open");
       el("detailDrawer").classList.add("open");
       el("detailDrawer").setAttribute("aria-hidden", "false");
     }
 
-    function closeDrawer() {
+    function closeDrawer(fromPopState = false) {
+      if (!state.activeProfileId) return;
       state.activeProfileId = null;
       el("detailBackdrop").classList.remove("open");
       el("detailDrawer").classList.remove("open");
       el("detailDrawer").setAttribute("aria-hidden", "true");
+      if (!fromPopState && history.state && history.state.drawerOpen) {
+        history.back();
+      }
     }
+
+    window.addEventListener("popstate", () => {
+      if (state.activeProfileId) {
+        closeDrawer(true);
+      }
+    });
+
+    // Swipe right inside detail body (below carousel) to close drawer cleanly on mobile
+    let touchStartX = 0, touchStartY = 0, touchInCarousel = false;
+    el("detailDrawer").addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchInCarousel = Boolean(e.target.closest(".drawer-carousel-wrap"));
+    }, { passive: true });
+    el("detailDrawer").addEventListener("touchend", (e) => {
+      if (touchInCarousel) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (dx > 75 && Math.abs(dy) < 55) closeDrawer();
+    }, { passive: true });
 
     function render() {
       const filtered = getFilteredProfiles();
@@ -7112,8 +7247,11 @@
     };
     el("btnTheme").onclick = () => document.body.classList.toggle("light");
     el("btnLoadMore").onclick = loadNextBatch;
-    el("btnDrawerBack").onclick = closeDrawer;
-    el("detailBackdrop").onclick = closeDrawer;
+    el("btnDrawerBack").onclick = () => closeDrawer(false);
+    el("detailBackdrop").onclick = () => closeDrawer(false);
+    el("brandHome").onclick = () => {
+      el("topbar").classList.remove("collapsed");
+    };
 
     el("btnResetFilters").onclick = () => {
       state.search = ""; state.namaz = "all"; state.salary = "all";
@@ -7145,8 +7283,25 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Escape") closeDrawer(false);
     });
+
+    // Header Auto-Collapse on Scroll Down (Logo-only), Expand on Scroll Up / Pull Down
+    let lastWinY = 0, lastReelY = 0;
+    function handleHeaderScroll(currentY, prevY) {
+      const tb = el("topbar");
+      if (currentY <= 12 || prevY - currentY > 10) {
+        tb.classList.remove("collapsed");
+      } else if (currentY > 36 && currentY - prevY > 6) {
+        tb.classList.add("collapsed");
+        el("filterPanel").classList.remove("open");
+        el("infoPopover").classList.remove("open");
+      }
+      return currentY;
+    }
+    window.addEventListener("scroll", () => {
+      if (state.view !== "reels") lastWinY = handleHeaderScroll(window.scrollY, lastWinY);
+    }, { passive: true });
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && state.view !== "reels") {
@@ -7160,6 +7315,7 @@
 
     el("reelsView").addEventListener("scroll", () => {
       const r = el("reelsView");
+      lastReelY = handleHeaderScroll(r.scrollTop, lastReelY);
       if (r.scrollTop + r.clientHeight >= r.scrollHeight - 80) {
         const filtered = getFilteredProfiles();
         if (filtered.length > state.loadedLimit) {
