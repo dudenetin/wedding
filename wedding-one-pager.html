@@ -698,7 +698,7 @@
         <div class="brand-icon">M</div>
         <div style="min-width:0">
           <div class="brand-title">Chennai IT Groom Shortlist</div>
-          <div class="brand-sub" id="summarySub">Age ≤ 28 • Chennai • IT • ₹7L+ • Balance Safe (0 Contact Views Used)</div>
+          <div class="brand-sub" id="summarySub">Age ≤ 30 • Chennai • IT & Sent/Accepted • Visible Photos Only • Balance Safe (0 Contact Views)</div>
         </div>
       </div>
 
@@ -747,9 +747,10 @@
         <div class="field">
           <label>Age Limit</label>
           <select id="fAge">
-            <option value="all">All (25–28 yrs)</option>
+            <option value="all">All (25–30 yrs)</option>
             <option value="26">26 yrs or younger</option>
             <option value="27-28">27–28 yrs</option>
+            <option value="29-30">29–30 yrs</option>
           </select>
         </div>
         <div class="field">
@@ -765,7 +766,7 @@
 
       <div class="hints-box">
         <div>
-          <strong>Match % Formula:</strong> Chennai (+20) • Age ≤28 (+15) • IT/Future-Proof (+20) • Salary ₹7L+ (+15) • 5x Namaz (+20) • Islamic Bio & Photo (+10).
+          <strong>Match % Formula:</strong> Chennai (+20) • Age ≤30 (+15) • IT/Future-Proof (+20) • Salary ₹7L+ (+15) • 5x Namaz (+20) • Islamic Bio & Photo (+10).
           <br />
           <strong>Balance Protection:</strong> Opening Shaadi profile links from here does <em>not</em> click "View Contact" — your 98 Call/SMS balance stays untouched until you choose to click it inside Shaadi.com.
         </div>
@@ -4848,6 +4849,7 @@
         if (state.tech === "future" && !p.futureProof) return false;
         if (state.age === "26" && p.age > 26) return false;
         if (state.age === "27-28" && (p.age < 27 || p.age > 28)) return false;
+        if (state.age === "29-30" && (p.age < 29 || p.age > 30)) return false;
         return true;
       });
 
@@ -4916,6 +4918,7 @@
           <div class="card-body">
             <div class="chip-row">
               ${p.namazTier === "5x" ? `<span class="chip chip-green">🕌 5x Namaz</span>` : `<span class="chip chip-gold">🕌 ${p.namaz.split(",")[0]}</span>`}
+              ${p.connectStatus === "accepted" ? `<span class="chip chip-green">🤝 Accepted</span>` : p.connectStatus === "sent" ? `<span class="chip chip-gold">💌 Connect Sent</span>` : ""}
               ${p.hasGreeting ? `<span class="chip chip-green">Assalamu Alaikum</span>` : ""}
               ${p.futureProof ? `<span class="chip">💻 ${p.futureTag}</span>` : ""}
               ${p.photoBlurred ? `<span class="chip chip-gold">🔒 Photo on Accept</span>` : ""}
@@ -4973,7 +4976,8 @@
             <div class="reel-overlay">
               <div class="chip-row">
                 ${p.namazTier === "5x" ? `<span class="chip chip-green">🕌 5x Namaz</span>` : `<span class="chip chip-gold">🕌 ${p.namaz.split(",")[0]}</span>`}
-                ${p.hasGreeting ? `<span class="chip chip-green">Assalamu Alaikum</span>` : ""}
+                ${p.connectStatus === "accepted" ? `<span class="chip chip-green">🤝 Accepted</span>` : p.connectStatus === "sent" ? `<span class="chip chip-gold">💌 Connect Sent</span>` : ""}
+              ${p.hasGreeting ? `<span class="chip chip-green">Assalamu Alaikum</span>` : ""}
                 <span class="chip" style="background:rgba(15,23,42,0.7); color:#fff;">💰 ${p.salary}</span>
               </div>
               <div class="reel-name">${p.name}, ${p.age}</div>
