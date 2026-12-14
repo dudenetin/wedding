@@ -1,0 +1,5251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chennai IT Groom Shortlist — Wedding One-Pager</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #121826;
+      --card: #161e2e;
+      --card-hover: #1c263b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fc;
+      --text-muted: #9aa7bd;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --linkedin: #0a66c2;
+      --linkedin-soft: rgba(10, 102, 194, 0.22);
+      --heart: #ef4444;
+      --shaadi: #e11d48;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light {
+      --bg: #f4f6fb;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+      --linkedin: #0a66c2;
+      --linkedin-soft: rgba(10, 102, 194, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans Tamil", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Top Sticky Chrome */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .pill-btn:hover { background: var(--card-hover); }
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-btn.fav-active {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--heart);
+      color: #fca5a5;
+    }
+    body.light .pill-btn.fav-active { color: #dc2626; }
+
+    .badge-count {
+      background: rgba(255,255,255,0.12);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    body.light .badge-count { background: rgba(15,23,42,0.08); }
+
+    /* Filter Drawer / Panel */
+    .filter-panel {
+      max-width: 1200px;
+      margin: 10px auto 0;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: none;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .filter-panel.open { display: flex; }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field input, .field select {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .hints-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Main Container for Tile & List Modes */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Tile Grid */
+    .grid-view {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* List View */
+    .list-view {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .profile-card:hover { border-color: rgba(16, 185, 129, 0.45); }
+
+    .list-view .profile-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    @media (max-width: 640px) {
+      .list-view .profile-card { flex-direction: column; }
+    }
+
+    .card-media {
+      position: relative;
+      height: 280px;
+      background: #111827;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .list-view .card-media {
+      width: 210px;
+      height: auto;
+      min-height: 220px;
+    }
+    @media (max-width: 640px) {
+      .list-view .card-media { width: 100%; height: 260px; }
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .card-media img.blurred-photo {
+      filter: blur(8px) brightness(0.8);
+      transform: scale(1.06);
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #cbd5e1;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .media-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 10, 18, 0.9) 0%, rgba(6, 10, 18, 0.25) 45%, rgba(6, 10, 18, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .media-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .media-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+    .match-high { background: rgba(16, 185, 129, 0.92); color: #fff; }
+    .match-mid { background: rgba(245, 158, 11, 0.92); color: #fff; }
+    .match-low { background: rgba(100, 116, 139, 0.9); color: #fff; }
+
+    .heart-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.12s, background 0.12s;
+    }
+    .heart-btn:hover { transform: scale(1.08); }
+    .heart-btn.saved {
+      background: rgba(239, 68, 68, 0.92);
+      border-color: #fecaca;
+    }
+
+    .card-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip-green { background: var(--accent-soft); border-color: rgba(16,185,129,0.35); color: var(--accent); }
+    .chip-gold { background: var(--gold-soft); border-color: rgba(245,158,11,0.35); color: var(--gold); }
+    .chip-li { background: var(--linkedin-soft); border-color: rgba(10,102,194,0.45); color: #60a5fa; }
+    body.light .chip-li { color: #0a66c2; }
+
+    .meta-line {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .meta-muted { color: var(--text-muted); font-size: 12px; }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      transition: background 0.15s;
+    }
+    .action-btn:hover { background: var(--card-hover); }
+    .action-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .action-primary:hover { filter: brightness(1.06); background: var(--accent); }
+    .action-shaadi {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: rgba(225, 29, 72, 0.4);
+      color: #fda4af;
+    }
+    body.light .action-shaadi { color: #be123c; }
+
+    /* Full-Screen Reels Mode */
+    body.reels-mode {
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    body.reels-mode .topbar {
+      position: static;
+      flex-shrink: 0;
+    }
+
+    .reels-container {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      background: #000;
+    }
+    .reels-container.active { display: block; }
+
+    .reel-slide {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: #05070c;
+      overflow: hidden;
+    }
+
+    .reel-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      overflow: hidden;
+      background: #0f172a;
+      cursor: pointer;
+    }
+
+    .reel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .reel-frame img.blurred-photo {
+      filter: blur(12px) brightness(0.75);
+      transform: scale(1.08);
+    }
+
+    .reel-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.05) 28%,
+        rgba(0, 0, 0, 0.2) 52%,
+        rgba(0, 0, 0, 0.92) 86%,
+        rgba(0, 0, 0, 0.98) 100%
+      );
+      pointer-events: none;
+    }
+
+    .reel-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .reel-rail {
+      position: absolute;
+      right: 12px;
+      bottom: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 6;
+    }
+
+    .rail-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+    }
+    .rail-btn.saved { background: rgba(239, 68, 68, 0.92); border-color: #fecaca; }
+    .rail-label {
+      font-size: 10px;
+      color: #e2e8f0;
+      text-align: center;
+      margin-top: -8px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+    }
+
+    .reel-overlay {
+      position: absolute;
+      left: 14px;
+      right: 68px;
+      bottom: 18px;
+      color: #fff;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reel-name {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .reel-sub {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .reel-bio {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tap-hint {
+      font-size: 11px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    /* Right-Side Slide-In Detail Sheet */
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+    }
+    .detail-backdrop.open { display: block; }
+
+    .detail-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(500px, 100vw);
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--border);
+      z-index: 90;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .detail-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .drawer-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .drawer-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .drawer-section h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 13px;
+    }
+    .kv-label { font-size: 11px; color: var(--text-muted); }
+    .kv-val { font-weight: 600; }
+
+    .lazy-footer {
+      text-align: center;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 120;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div style="min-width:0">
+          <div class="brand-title">Chennai IT Groom Shortlist</div>
+          <div class="brand-sub" id="summarySub">Age ≤ 28 • Chennai • IT • ₹7L+ • Balance Safe (0 Contact Views Used)</div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button class="pill-btn" id="btnReels" title="Mobile Reels Vertical Swipe View">📱 Reels</button>
+        <button class="pill-btn active" id="btnTile" title="Tile Card View">⊞ Tiles</button>
+        <button class="pill-btn" id="btnList" title="Compact List View">☰ List</button>
+        <button class="pill-btn" id="btnFavFilter" title="Show Favorites Only">❤️ Favs <span class="badge-count" id="favCount">0</span></button>
+        <button class="pill-btn" id="btnFilters">🎛 Filters & Hints</button>
+        <button class="pill-btn" id="btnExportFavs" title="Copy Favorites Summary for Uncle">📋 Share</button>
+        <button class="pill-btn" id="btnTheme" title="Toggle Light / Dark Theme">🌓</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Filters & Hints -->
+    <div class="filter-panel" id="filterPanel">
+      <div class="filter-grid">
+        <div class="field">
+          <label>Search (Name / ID / Co.)</label>
+          <input id="fSearch" type="search" placeholder="e.g. TCS, Cloudera, SH361..." />
+        </div>
+        <div class="field">
+          <label>Namaz / Ibadah</label>
+          <select id="fNamaz">
+            <option value="all">All Prayer Levels</option>
+            <option value="5x">5-Times Namaz (Strict)</option>
+            <option value="greeting">Assalamu Alaikum / Islamic Bio</option>
+            <option value="other">3–4x / Occasional / Jummah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Annual Salary</label>
+          <select id="fSalary">
+            <option value="all">All Salaries</option>
+            <option value="10plus">₹10 Lakh+ (10–30 LPA)</option>
+            <option value="7to10">₹7–10 Lakh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Future-Proof Tech</label>
+          <select id="fTech">
+            <option value="all">All IT Roles</option>
+            <option value="future">Cloud / Data / AI / Product MNC</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Age Limit</label>
+          <select id="fAge">
+            <option value="all">All (25–28 yrs)</option>
+            <option value="26">26 yrs or younger</option>
+            <option value="27-28">27–28 yrs</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sort By</label>
+          <select id="fSort">
+            <option value="match">Best Match %</option>
+            <option value="namaz">5x Namaz Priority</option>
+            <option value="salary">Highest Salary</option>
+            <option value="age">Youngest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="hints-box">
+        <div>
+          <strong>Match % Formula:</strong> Chennai (+20) • Age ≤28 (+15) • IT/Future-Proof (+20) • Salary ₹7L+ (+15) • 5x Namaz (+20) • Islamic Bio & Photo (+10).
+          <br />
+          <strong>Balance Protection:</strong> Opening Shaadi profile links from here does <em>not</em> click "View Contact" — your 98 Call/SMS balance stays untouched until you choose to click it inside Shaadi.com.
+        </div>
+        <button class="pill-btn" id="btnResetFilters">Reset Filters</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile / Vertical Reels Container -->
+  <section class="reels-container" id="reelsView" aria-label="Vertical Reels Profile Feed"></section>
+
+  <!-- Tile / List Main Container -->
+  <main class="main-wrap" id="standardMain">
+    <div class="status-strip">
+      <div id="resultMeta">Showing 0 profiles</div>
+      <div>Lazy Load: 10 per batch • Click any photo for <strong>More Details →</strong></div>
+    </div>
+
+    <div class="grid-view" id="cardsContainer"></div>
+
+    <div class="lazy-footer" id="lazySentinel">
+      <button class="pill-btn active" id="btnLoadMore" style="display:none;">Load Next 10 Profiles ↓</button>
+      <div class="meta-muted" id="lazyHint"></div>
+    </div>
+  </main>
+
+  <!-- Right-Side Slide-Over Detail Panel -->
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <button class="pill-btn" id="btnDrawerBack">← Back</button>
+      <div style="font-weight:700; font-size:14px;" id="drawerTitle">Profile Details</div>
+      <button class="heart-btn" id="drawerFavBtn" title="Toggle Favorite">🤍</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * DYNAMIC DATA SOURCE
+     * Default batch size = 10 (lazy-loaded 10 at a time on scroll or button click).
+     * To add the next batch (profiles 13-20+), append objects to PROFILES_DATA.
+     * Note: Mobile numbers and emails are intentionally excluded to preserve account contact balance.
+     */
+    const BATCH_SIZE = 10;
+
+    const PROFILES_DATA = [
+  {
+    "id": "9SH36148253",
+    "displayId": "SH36148253",
+    "name": "Mohamed Nizamudeen",
+    "age": 26,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Test Engineer",
+    "company": "Tata Consultancy Services (TCS)",
+    "futureProof": true,
+    "futureTag": "QA Automation / Enterprise IT",
+    "education": "BCA (Computers / IT)",
+    "college": "Hindustan College of Arts and Science",
+    "salary": "INR 7 Lakh to 10 Lakh",
+    "salaryRank": 8.5,
+    "familyIncome": "Middle (10–30 Lakhs)",
+    "namaz": "Offers Namaz five times, fasts on Ramadan",
+    "namazTier": "5x",
+    "hasGreeting": true,
+    "managedBy": "Self",
+    "matchPct": 98,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 26 (≤28) ✓",
+      "TCS IT ✓",
+      "₹7–10 LPA ✓",
+      "5x Namaz Every Situation ✓",
+      "Alhamdulillah & Sunnah Bio ✓"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/16/9SH36148253-1792164349019860975VA0_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SH36148253",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Nizamudeen • TCS Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Nizamudeen%20TCS%20Chennai",
+    "bio": "I work as a software test engineer at TCS Chennai. Alhamdulillah, I follow Islam and the teachings of Prophet Muhammad (SAW), aiming to earn Allah's love and go to Jannah. I pray five times daily in every situation. Kind-hearted, straightforward, helpful, caring, and cheerful; looking for a righteous Muslim woman who has taqwa and prays five times a day."
+  },
+  {
+    "id": "zSHm0386148",
+    "displayId": "SHm0386148",
+    "name": "Afridi Ahmed",
+    "age": 28,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software / Customer Ops Engineer",
+    "company": "Cloudera",
+    "futureProof": true,
+    "futureTag": "Cloud & Big Data Platform",
+    "education": "BCS (Computer Science)",
+    "college": "SRM Institute of Science & Technology (SRMIST)",
+    "salary": "INR 10 Lakh to 15 Lakh",
+    "salaryRank": 12.5,
+    "familyIncome": "Middle (10–30 Lakhs, Own Flat)",
+    "namaz": "Offers Namaz five times, fasts on Ramadan, practises Zakat",
+    "namazTier": "5x",
+    "hasGreeting": false,
+    "managedBy": "Parent",
+    "matchPct": 98,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 28 (≤28) ✓",
+      "Cloudera Cloud/Data ✓",
+      "₹10–15 LPA ✓",
+      "5x Namaz + Zakat + Ibadath ✓"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/16/zSHm0386148-1792094808446299991EZ5_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=zSHm0386148",
+    "linkedinStatus": "directory",
+    "linkedinLabel": "Directory Match • Open LinkedIn",
+    "linkedinNote": "Corroborated: Afridi Ahmed — Customer Operations Engineer at Cloudera, Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Afridi%20Ahmed%20Cloudera%20Chennai",
+    "bio": "Profile managed by parent. Completed BCS from SRMIST. Hardworking and self-made person working at Cloudera. Only son, Ibadath and kind person, living in own flat. Seeking a match respectful of elders and loving towards family members."
+  },
+  {
+    "id": "8SH31119046",
+    "displayId": "SH31119046",
+    "name": "Mohammed Razak",
+    "age": 26,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Consultant (Tech/Finance)",
+    "company": "Hewlett Packard Enterprise (HPE)",
+    "futureProof": true,
+    "futureTag": "Enterprise IT Consulting",
+    "education": "B.Com (Finance / Commerce)",
+    "college": "VELS University",
+    "salary": "INR 7 Lakh to 10 Lakh",
+    "salaryRank": 8.5,
+    "familyIncome": "Middle (10–30 Lakhs)",
+    "namaz": "Offers Namaz five times, fasts on Ramadan",
+    "namazTier": "5x",
+    "hasGreeting": true,
+    "managedBy": "Self",
+    "matchPct": 93,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 26 (≤28) ✓",
+      "HPE Consultant ✓",
+      "₹7–10 LPA ✓",
+      "5x Namaz + Alhamdulillah ✓"
+    ],
+    "photo": "https://img3.shaadi.com/2026/06/08/8SH31119046-8591431101008238242-Male_AKNzwuhdedoquZ72_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=8SH31119046",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Razak • HPE Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Razak%20Hewlett%20Packard%20Enterprise%20Chennai",
+    "bio": "Alhamdulilah! Completed Bachelors (B.Com, VELS University). Listed as Software Consultant at HPE; bio notes working as a Finance Professional. Driven, values honesty, and believes in leading life with a positive outlook."
+  },
+  {
+    "id": "9SHm5744196",
+    "displayId": "SHm5744196",
+    "name": "Mohamed Riyanudeen",
+    "age": 27,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "DevOps Engineer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "DevOps / Cloud",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 91,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Future-Proof Tech Role ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/02/9SHm5744196-1790961111008075590xqA_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SHm5744196",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Riyanudeen • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Riyanudeen%20Software%20Chennai",
+    "bio": "Assalamu Alaikum. I am Mohamed Riyanudeen, a DevOps Engineer based in Chennai. I ..."
+  },
+  {
+    "id": "dSHv0129854",
+    "displayId": "SHv0129854",
+    "name": "Mohammed Shafiq",
+    "age": 25,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional",
+    "company": "DevCare Solutions (MNC)",
+    "futureProof": true,
+    "futureTag": "Software Engineering",
+    "education": "B.E / B.Tech",
+    "college": "Mepco Schlenk Engineering College, Sivakasi",
+    "salary": "Not Specified (Self)",
+    "salaryRank": 0,
+    "familyIncome": "Middle (10–30L; House + Chennai Apt)",
+    "namaz": "Offers Namaz five times, fasts on Ramadan, practises Zakat",
+    "namazTier": "5x",
+    "hasGreeting": true,
+    "managedBy": "Parent",
+    "matchPct": 89,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 25 (≤28) ✓",
+      "B.E. Software MNC ✓",
+      "Starts w/ Assalamu Alaikum ✓",
+      "5x Namaz + Sunnah + Zakat ✓",
+      "Salary Not Disclosed (−10)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/12/dSHv0129854-1794462226983182695NIW_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=dSHv0129854",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Shafiq • DevCare Solutions Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Shafiq%20DevCare%20Solutions%20Chennai",
+    "bio": "Assalamu Alaikum. Seeking a suitable match for younger son, Mohammed Shafiq. Calm, humorous, cheerful, balancing modern life with strong Islamic values and steadfast in following the Sunnah. B.E. from Mepco Schlenk; employed with an MNC in Chennai. Father retired AGM (BSNL); brother at Mercedes-Benz Germany; owns house in Tirunelveli & apartment in Chennai."
+  },
+  {
+    "id": "pSHj1438729",
+    "displayId": "SHj1438729",
+    "name": "Imran Akbar",
+    "age": 28,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional",
+    "company": "Private Company (Not Named)",
+    "futureProof": true,
+    "futureTag": "Software Engineering (MCA)",
+    "education": "MCA (Master of Computer Application)",
+    "college": "Not Specified",
+    "salary": "INR 10 Lakh to 15 Lakh",
+    "salaryRank": 12.5,
+    "familyIncome": "Middle (10–30 Lakhs)",
+    "namaz": "Background: 5x Namaz (Bio notes 3–4 times daily)",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Parent",
+    "matchPct": 89,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 28 (≤28) ✓",
+      "MCA Software ✓",
+      "₹10–15 LPA ✓",
+      "Bio says 3–4x/day vs 5x tag (−6)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/06/27/pSHj1438729-7343576618872653698-Male_ftDBZ0FYK2M0PBRl_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=pSHj1438729",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Company not listed — search Imran Akbar Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Imran%20Akbar%20Software%20Chennai",
+    "bio": "Software professional (MCA) earning ₹10–15 LPA. Responsible, caring, and ambitious, valuing honesty, mutual respect, and family values. Strives to stay connected to faith and regularly offers prayers 3 to 4 times a day."
+  },
+  {
+    "id": "VSHa2611946",
+    "displayId": "SHa2611946",
+    "name": "Mohamed Adhil",
+    "age": 26,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 88,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/24/VSHa2611946-1792864090847283291pMk_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=VSHa2611946",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Adhil • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Adhil%20Software%20Chennai",
+    "bio": "Assalamualaikum! Simply and briefly, allow me to introduce myself. Regarding my education, I..."
+  },
+  {
+    "id": "MSH34666695",
+    "displayId": "SH34666695",
+    "name": "Abdul Asif Abdul",
+    "age": 27,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 88,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/02/05/MSH34666695-2294991035106649014-Male_jviNvtnSmDlCW0Qh_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=MSH34666695",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdul Asif Abdul • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdul%20Asif%20Abdul%20Software%20Chennai",
+    "bio": "Alhamdulilah! Here's a brief introduction about me. In terms of education, I have complet..."
+  },
+  {
+    "id": "9SHd1823164",
+    "displayId": "SHd1823164",
+    "name": "Mohamed Ashwaq",
+    "age": 27,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 88,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/12/09/9SHd1823164-1796803804325385629FHF_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SHd1823164",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Ashwaq • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Ashwaq%20Software%20Chennai",
+    "bio": "Assalamu Alaikum, I have completed my Bachelor's in Computer Applications and am currently ..."
+  },
+  {
+    "id": "WSHg2693502",
+    "displayId": "SHg2693502",
+    "name": "Azarudeen Sheik",
+    "age": 27,
+    "height": "5' 8\"",
+    "location": "Chennai / Aranthangi",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 88,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/01/WSHg2693502-1790837372556554740nEb_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=WSHg2693502",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Azarudeen Sheik • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Azarudeen%20Sheik%20Software%20Chennai",
+    "bio": "Assalamualaikum,I am a grounded, hardworking Software Professional based in Chennai, wit..."
+  },
+  {
+    "id": "HSH53415382",
+    "displayId": "SH53415382",
+    "name": "Mohamed Bilal",
+    "age": 28,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 88,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2025/12/23/HSH53415382-7628703719933955808-Male_blM8H7bry41YoMDe_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=HSH53415382",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Bilal • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Bilal%20Software%20Chennai",
+    "bio": "Alhamdulilah! Thank you for visiting my profile. I graduated in Engineering. Currently, I am..."
+  },
+  {
+    "id": "aSHz5609919",
+    "displayId": "SHz5609919",
+    "name": "Mohamed Ashik",
+    "age": 28,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Shafi",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 88,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/20/aSHz5609919-1795192543609101017nLP_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=aSHz5609919",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Ashik • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Ashik%20Software%20Chennai",
+    "bio": "Assalamu alaikum wa rahmatullahi wa barakatuhu Looking for a friendly wife for me. Qualities w..."
+  },
+  {
+    "id": "ySHi4742979",
+    "displayId": "SHi4742979",
+    "name": "T Abdullah",
+    "age": 26,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Full Stack Web & App Developer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "Full-Stack Web/App",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 87,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Future-Proof Tech Role ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=ySHi4742979",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search T Abdullah • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=T%20Abdullah%20Software%20Chennai",
+    "bio": "Assalamu Alaikum My name is Abdullah. I am a Full Stack Web & App developer /software develope..."
+  },
+  {
+    "id": "tSH06339789",
+    "displayId": "SH06339789",
+    "name": "Mohamed Ibrahim",
+    "age": 26,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "IT Consultant",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=tSH06339789",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Ibrahim • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Ibrahim%20Software%20Chennai",
+    "bio": "In the Name of Allah Assalamu Alaikkum WRWH I am creating this profile on behalf of my nephew,..."
+  },
+  {
+    "id": "TSH45986442",
+    "displayId": "SH45986442",
+    "name": "Abdul Gafoor",
+    "age": 26,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=TSH45986442",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdul Gafoor • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdul%20Gafoor%20Software%20Chennai",
+    "bio": "Assalamu Alaikum. It is a pleasure to introduce my younger brother. He has completed his Mast..."
+  },
+  {
+    "id": "kSHm7857844",
+    "displayId": "SHm7857844",
+    "name": "Mohamed Tharik",
+    "age": 26,
+    "height": "6' 1\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=kSHm7857844",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Tharik • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Tharik%20Software%20Chennai",
+    "bio": "Seeking a life partner who values both Deen and Dunya someone grounded in faith, kind in ch..."
+  },
+  {
+    "id": "0SHu6106681",
+    "displayId": "SHu6106681",
+    "name": "Suhail Ahamed",
+    "age": 26,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Engineer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=0SHu6106681",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Suhail Ahamed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Suhail%20Ahamed%20Software%20Chennai",
+    "bio": "Assalamu Alaikum Warahmatullahi Wabarakatuh. My son Suhail Ahamed is working as a Software Engi..."
+  },
+  {
+    "id": "KSH90807103",
+    "displayId": "SH90807103",
+    "name": "Mohammedashiq Allavudin",
+    "age": 26,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Engineer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/07/14/KSH90807103-8038403111041132228-Male_UCccYogZrT2eNsIX_250X310_blur.jpg",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected / blurred (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=KSH90807103",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammedashiq Allavudin • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammedashiq%20Allavudin%20Software%20Chennai",
+    "bio": "Assalamu Alaikum Thank you for taking the time to visit my profile. I have completed my Bachelor's..."
+  },
+  {
+    "id": "qSH62030291",
+    "displayId": "SH62030291",
+    "name": "Mustafa Bb",
+    "age": 26,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "MBA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/12/qSH62030291-1794502556546817080tpW_250X310_blur.jpg",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected / blurred (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=qSH62030291",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mustafa Bb • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mustafa%20Bb%20Software%20Chennai",
+    "bio": "Assalamu Alaikum. I am Mustafa, born and raised with strong family values and faith. I hold an MBA ..."
+  },
+  {
+    "id": "7SHg3304864",
+    "displayId": "SHg3304864",
+    "name": "Mohamed Suhail",
+    "age": 26,
+    "height": "5' 11\"",
+    "location": "Chennai / Hosur",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=7SHg3304864",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Suhail • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Suhail%20Software%20Chennai",
+    "bio": "Assalamu Alaikum wa Rahmatullahi wa Barakatuh,I would like to share a little about my brother..."
+  },
+  {
+    "id": "9SH74498053",
+    "displayId": "SH74498053",
+    "name": "Mydeen Kani",
+    "age": 27,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SH74498053",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mydeen Kani • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mydeen%20Kani%20Software%20Chennai",
+    "bio": "Assalamualaikum My son has completed his B.E. and is currently working in the IT field. He is a..."
+  },
+  {
+    "id": "XSH44123273",
+    "displayId": "SH44123273",
+    "name": "Abdul Vahab",
+    "age": 27,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=XSH44123273",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdul Vahab • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdul%20Vahab%20Software%20Chennai",
+    "bio": "Assalamu Alaikum! We are looking for a suitable life partner for our brother, Abdul Wahab, who i..."
+  },
+  {
+    "id": "2SHy1743672",
+    "displayId": "SHy1743672",
+    "name": "Riyaz Mohamed",
+    "age": 27,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=2SHy1743672",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Riyaz Mohamed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Riyaz%20Mohamed%20Software%20Chennai",
+    "bio": "Assalamu Alaikum Wrb,I am creating this profile on behalf of my beloved son. H..."
+  },
+  {
+    "id": "0SH16545483",
+    "displayId": "SH16545483",
+    "name": "SH16545483",
+    "age": 27,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=0SH16545483",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search SH16545483 • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=SH16545483%20Software%20Chennai",
+    "bio": "Assalamu alaikum, Im a software professional with a Bachelors degree, currently working in the pr..."
+  },
+  {
+    "id": "1SHj0519091",
+    "displayId": "SHj0519091",
+    "name": "Mohammed Riyassudeen",
+    "age": 28,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=1SHj0519091",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Riyassudeen • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Riyassudeen%20Software%20Chennai",
+    "bio": "Alhamdulillah, Islam is the foundation of my life. My ultimate purpose and daily striving are center..."
+  },
+  {
+    "id": "5SHe7228246",
+    "displayId": "SHe7228246",
+    "name": "Arafath Shahul",
+    "age": 28,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=5SHe7228246",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Arafath Shahul • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Arafath%20Shahul%20Software%20Chennai",
+    "bio": "Based in Erode and working in Chennai, I am grounded, responsible, and focused on faith, car..."
+  },
+  {
+    "id": "LSH69191316",
+    "displayId": "SH69191316",
+    "name": "Aslam Sardhar",
+    "age": 28,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Tester (Perungudi)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=LSH69191316",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Aslam Sardhar • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Aslam%20Sardhar%20Software%20Chennai",
+    "bio": "Assalamu Alaikum,My name is Aslam. I am currently working as a Software Tester in Perungudi..."
+  },
+  {
+    "id": "lSHu9446773",
+    "displayId": "SHu9446773",
+    "name": "Abdulkalamazad Jh",
+    "age": 28,
+    "height": "6' 2\"",
+    "location": "Chennai / Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Hardware & Networking professional",
+    "company": "IT Company (Chennai)",
+    "futureProof": false,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Islamic Greeting / Faith Mentioned (Open profile for 5x check)",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self / Family",
+    "matchPct": 84,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Islamic Bio / Greeting ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=lSHu9446773",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdulkalamazad Jh • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdulkalamazad%20Jh%20Software%20Chennai",
+    "bio": "Assalamualaikum wa rahmathullahi wa barakathahu, We are looking for a suitable bride for our s..."
+  },
+  {
+    "id": "9SHu2440951",
+    "displayId": "SHu2440951",
+    "name": "Nazurulla Mohammed",
+    "age": 26,
+    "height": "6' 0\"",
+    "location": "Chennai | Madurai, TN",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer",
+    "company": "Zoho",
+    "futureProof": true,
+    "futureTag": "SaaS Product Engineering",
+    "education": "B.E / B.Tech",
+    "college": "Thiagarajar College of Engineering",
+    "salary": "INR 15 Lakh to 20 Lakh",
+    "salaryRank": 17.5,
+    "familyIncome": "High (30–70 Lakhs)",
+    "namaz": "Offers Namaz only on Jummah, fasts on Ramadan, Zakat",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Parent",
+    "matchPct": 83,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 26 (≤28) ✓",
+      "Zoho Product SaaS ✓",
+      "₹15–20 LPA ✓",
+      "Jummah Namaz only (−14)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/12/09/9SHu2440951-1796807563718934908xJP_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SHu2440951",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Nazurulla Mohammed • Zoho Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Nazurulla%20Mohammed%20Zoho%20Chennai",
+    "bio": "B.E./B.Tech from Thiagarajar College of Engineering; works as Software Developer at Zoho. Parents taught him to respect others and live life with a positive and progressive outlook."
+  },
+  {
+    "id": "PSHv4611188",
+    "displayId": "SHv4611188",
+    "name": "Mohamed Ansari",
+    "age": 26,
+    "height": "5' 8\"",
+    "location": "Chennai | Tenkasi, TN",
+    "community": "Muslim, Lebbai",
+    "role": "Data Scientist",
+    "company": "Private Company (Not Named)",
+    "futureProof": true,
+    "futureTag": "AI / Data Science (Future-Proof)",
+    "education": "M.Sc (Science)",
+    "college": "Manonmaniam Sundaranar University",
+    "salary": "INR 7 Lakh to 10 Lakh",
+    "salaryRank": 8.5,
+    "familyIncome": "Middle (10–30 Lakhs)",
+    "namaz": "Offers Namaz during Ramadan, fasts on Ramadan, Zakat",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self",
+    "matchPct": 83,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 26 (≤28) ✓",
+      "Data Scientist AI/ML ✓",
+      "₹7–10 LPA ✓",
+      "Ramadan Namaz only (−14)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/03/PSHv4611188-17909686322083244629fb_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=PSHv4611188",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Ansari • Data Scientist Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Ansari%20Data%20Scientist%20Chennai",
+    "bio": "Simple, caring, and career-oriented Data Scientist working in Chennai (originally from Tenkasi). Values family, honesty, and mutual respect; looking for a kind-hearted life partner."
+  },
+  {
+    "id": "ySHf2601755",
+    "displayId": "SHf2601755",
+    "name": "Apsal Ahamed",
+    "age": 27,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer",
+    "company": "athenahealth Technology Pvt Ltd",
+    "futureProof": true,
+    "futureTag": "Healthcare Tech Product MNC",
+    "education": "B.E / B.Tech (CSE)",
+    "college": "Sri Venkateswara College of Engineering (SVCE)",
+    "salary": "INR 20 Lakh to 30 Lakh",
+    "salaryRank": 25,
+    "familyIncome": "Middle (10–30 Lakhs)",
+    "namaz": "Offers Namaz only on Jummah, fasts on Ramadan, Zakat",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Sibling",
+    "matchPct": 83,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 27 (≤28) ✓",
+      "athenahealth Product MNC ✓",
+      "₹20–30 LPA ✓",
+      "Jummah Namaz only (−14)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/06/ySHf2601755-1793980756915371345QwP_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=ySHf2601755",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Apsal Ahamed • athenahealth Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Apsal%20Ahamed%20athenahealth%20Chennai",
+    "bio": "B.E. in CSE from SVCE Chennai; works as a Software Developer in an American Healthcare MNC (athenahealth). Ambitious, caring, respectful, and family-oriented."
+  },
+  {
+    "id": "0SH57560958",
+    "displayId": "SH57560958",
+    "name": "Mohamedriyas Abdul",
+    "age": 25,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Product Manager (Technical)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "Technical Product",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 81,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Future-Proof Tech Role ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/07/12/0SH57560958-4305183902986129857-Male_u9G6g7kOfMK60vL3_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=0SH57560958",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamedriyas Abdul • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamedriyas%20Abdul%20Software%20Chennai",
+    "bio": "I graduated in Engineering from a renowned institution.Although I have a progressive mindset..."
+  },
+  {
+    "id": "0SHg4293047",
+    "displayId": "SHg4293047",
+    "name": "Abubaker Sidhiq",
+    "age": 27,
+    "height": "5' 10\"",
+    "location": "Chennai | Viluppuram, TN",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (5 yrs exp)",
+    "company": "Accenture",
+    "futureProof": true,
+    "futureTag": "Enterprise Tech Consulting",
+    "education": "B.E / B.Tech",
+    "college": "Rajalakshmi Engineering College",
+    "salary": "INR 7 Lakh to 10 Lakh",
+    "salaryRank": 8.5,
+    "familyIncome": "High (30–70 Lakhs)",
+    "namaz": "Offers Namaz occasionally, fasts on Ramadan, Zakat",
+    "namazTier": "other",
+    "hasGreeting": true,
+    "managedBy": "Self",
+    "matchPct": 81,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 27 (≤28) ✓",
+      "Accenture 5 yrs IT ✓",
+      "₹7–10 LPA ✓",
+      "Starts w/ Assalamu Alaikum ✓",
+      "Occasional Namaz & Photo Protected (−19)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/03/0SHg4293047-1793646516889558097Mqa_450X600_blur.webp",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=0SHg4293047",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abubaker Sidhiq • Accenture Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abubaker%20Sidhiq%20Accenture%20Chennai",
+    "bio": "Assalamu Alaikum! Engineering graduate with 5 years of IT industry experience, currently working in Accenture and residing in Chennai. Looking for someone who can be a best friend as much as a life partner."
+  },
+  {
+    "id": "sSH27599414",
+    "displayId": "SH27599414",
+    "name": "Mohammed Alameen",
+    "age": 25,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Tamil",
+    "role": "Software Developer",
+    "company": "Intellect Design Arena Ltd",
+    "futureProof": true,
+    "futureTag": "FinTech Software Engineering",
+    "education": "B.E / B.Tech",
+    "college": "PERI Institute of Technology",
+    "salary": "INR 7 Lakh to 10 Lakh",
+    "salaryRank": 8.5,
+    "familyIncome": "Not listed",
+    "namaz": "Not listed in Background",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Parent / Self",
+    "matchPct": 80,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 25 (≤28) ✓",
+      "Intellect Design FinTech ✓",
+      "₹7–10 LPA ✓",
+      "Namaz not specified (−16)"
+    ],
+    "photo": "https://img3.shaadi.com/2025/11/24/sSH27599414-2779821429809761057-Male_8KVWE68UcNcEZvUe_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=sSH27599414",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Alameen • Intellect Design Arena Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Alameen%20Intellect%20Design%20Chennai",
+    "bio": "Working as a Software Developer at Intellect Design Arena Ltd in Chennai; B.E. graduate from PERI Institute of Technology."
+  },
+  {
+    "id": "lSHq4117546",
+    "displayId": "SHq4117546",
+    "name": "Mohamed Akhil",
+    "age": 26,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer",
+    "company": "Wolters Kluwer India",
+    "futureProof": true,
+    "futureTag": "Enterprise Software Product",
+    "education": "B.E / B.Tech",
+    "college": "Anna University",
+    "salary": "INR 7 Lakh to 10 Lakh",
+    "salaryRank": 8.5,
+    "familyIncome": "Middle (10–30 Lakhs)",
+    "namaz": "Not listed in Background",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self",
+    "matchPct": 80,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 26 (≤28) ✓",
+      "Wolters Kluwer Software ✓",
+      "₹7–10 LPA ✓",
+      "Namaz not specified (−16)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/15/lSHq4117546-1792070431660719124nKn_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=lSHq4117546",
+    "linkedinStatus": "directory",
+    "linkedinLabel": "Directory Match • Open LinkedIn",
+    "linkedinNote": "Corroborated: Mohamed Akhil — Wolters Kluwer ELM Solutions, Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Akhil%20Wolters%20Kluwer%20Chennai",
+    "bio": "Born and brought up in Kanyakumari, currently working in Chennai as a Software Developer at Wolters Kluwer India. Completed Engineering from Anna University; values good morals, culture, and family traditions."
+  },
+  {
+    "id": "JSHx1488937",
+    "displayId": "SHx1488937",
+    "name": "Mohammed Rashid",
+    "age": 25,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/07/JSHx1488937-1794047273354662912gCG_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=JSHx1488937",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Rashid • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Rashid%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my son. He has completed his B.E in Computer Sc..."
+  },
+  {
+    "id": "ESHc6165186",
+    "displayId": "SHc6165186",
+    "name": "Asif Ali",
+    "age": 25,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "MCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/21/ESHc6165186-1792602834046478704HxO_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=ESHc6165186",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Asif Ali • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Asif%20Ali%20Software%20Chennai",
+    "bio": "I am writing this profile on behalf of my younger brother. He has completed his Master of Comput..."
+  },
+  {
+    "id": "vSHy3995821",
+    "displayId": "SHy3995821",
+    "name": "Abdul Aashiq",
+    "age": 26,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/05/05/vSHy3995821-7980074618199267937-Male_n14PY5oSJ7wXk7Jk_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=vSHy3995821",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdul Aashiq • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdul%20Aashiq%20Software%20Chennai",
+    "bio": "Hi, I’m managing this profile on behalf of my brother. He is currently living in Chennai and..."
+  },
+  {
+    "id": "USHf3854654",
+    "displayId": "SHf3854654",
+    "name": "Jamal Muzammil",
+    "age": 26,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Consultant",
+    "company": "Singapore-based IT Firm",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/15/USHf3854654-1794753973070718664b69_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=USHf3854654",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Jamal Muzammil • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Jamal%20Muzammil%20Singapore-based%20IT%20Firm%20Chennai",
+    "bio": "Completed BE in Computer Science. Currently I am working as a Software Consultant in a Singapore ba..."
+  },
+  {
+    "id": "rSH50381195",
+    "displayId": "SH50381195",
+    "name": "Mohammed Mustafa",
+    "age": 26,
+    "height": "6' 1\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/05/17/rSH50381195-6690352783371596307-Male_GKnjMqhnmevYMOe2_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=rSH50381195",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Mustafa • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Mustafa%20Software%20Chennai",
+    "bio": "I am a Bachelors in Engineering. At Present, I am working as a Software Developer. I min..."
+  },
+  {
+    "id": "3SH33208722",
+    "displayId": "SH33208722",
+    "name": "Ahmed Ansari",
+    "age": 26,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/07/18/3SH33208722-1700796958484311898-Male_DmRxAJ7PMZTqi3LS_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=3SH33208722",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Ahmed Ansari • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Ahmed%20Ansari%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my brother.He has completed his BCA. With hard wo..."
+  },
+  {
+    "id": "wSHe9676538",
+    "displayId": "SHe9676538",
+    "name": "Noorul Ashkar",
+    "age": 26,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni Hanafi",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/23/wSHe9676538-1792776287938752509rxZ_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=wSHe9676538",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Noorul Ashkar • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Noorul%20Ashkar%20Software%20Chennai",
+    "bio": "I am a Bachelors in Engineering. Employed as a Software Developer, I am a working prof..."
+  },
+  {
+    "id": "9SHe5793445",
+    "displayId": "SHe5793445",
+    "name": "Mohideen Rahamadhullah",
+    "age": 26,
+    "height": "5' 7\"",
+    "location": "Chennai / Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/07/11/9SHe5793445-8749385409673762899-Male_G6irZeX7HXryZiXg_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SHe5793445",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohideen Rahamadhullah • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohideen%20Rahamadhullah%20Software%20Chennai",
+    "bio": "I have completed my Bachelors in Engineering. At present, I am working as a Software Develop..."
+  },
+  {
+    "id": "USHo8181001",
+    "displayId": "SHo8181001",
+    "name": "Sayedmohamed Ejaz",
+    "age": 27,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/08/08/USHo8181001-1786212707153994044o9V_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=USHo8181001",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Sayedmohamed Ejaz • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Sayedmohamed%20Ejaz%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my son. He is currently living in India. His..."
+  },
+  {
+    "id": "LSH07634529",
+    "displayId": "SH07634529",
+    "name": "Arif Musthafa",
+    "age": 27,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Engineer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/04/06/LSH07634529-8946535340606047568-Male_LpktBXVJOqdzcQV8_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=LSH07634529",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Arif Musthafa • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Arif%20Musthafa%20Software%20Chennai",
+    "bio": "Hello, here is a little bit about my brother.He has completed his B.E. he is working as software eng..."
+  },
+  {
+    "id": "5SH49927979",
+    "displayId": "SH49927979",
+    "name": "Basheer Ahamed",
+    "age": 27,
+    "height": "5' 4\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/06/21/5SH49927979-1489279574455768919-Male_e9iKWwfxHNAjQxiV_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=5SH49927979",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Basheer Ahamed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Basheer%20Ahamed%20Software%20Chennai",
+    "bio": "We are seeking a suitable match for our son, who is a well-settled and resp..."
+  },
+  {
+    "id": "jSH55383708",
+    "displayId": "SH55383708",
+    "name": "Shohidh Jahir",
+    "age": 27,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/01/15/jSH55383708-9193390483924051110-Male_ApBiwKfurFhsldpp_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=jSH55383708",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Shohidh Jahir • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Shohidh%20Jahir%20Software%20Chennai",
+    "bio": "Our son is a cheerful, warm-hearted, and optimistic individual who truly believes in living ..."
+  },
+  {
+    "id": "0SHa0292241",
+    "displayId": "SHa0292241",
+    "name": "Mohamed Fahath",
+    "age": 27,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.A.",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/07/01/0SHa0292241-9218155275945257288-Male_O6F6zij7nIaq5JCC_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=0SHa0292241",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Fahath • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Fahath%20Software%20Chennai",
+    "bio": "Hello, here is a little bit about my son. He has completed his B.A. When it comes to his c..."
+  },
+  {
+    "id": "vSH26796824",
+    "displayId": "SH26796824",
+    "name": "Akhil Muhammed Akhil",
+    "age": 27,
+    "height": "5' 5\"",
+    "location": "Chennai / Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Software Consultant",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/02/vSH26796824-17909099025921246604Le_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=vSH26796824",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Akhil Muhammed Akhil • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Akhil%20Muhammed%20Akhil%20Software%20Chennai",
+    "bio": "I have completed my Bachelors in Engineering. Currently, I am working as a Software Consultant at DE..."
+  },
+  {
+    "id": "4SHk0115209",
+    "displayId": "SHk0115209",
+    "name": "Nabil Ahamed",
+    "age": 27,
+    "height": "6' 1\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Hardware & Networking professional",
+    "company": "IT Company (Chennai)",
+    "futureProof": false,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/10/03/4SHk0115209-1790971724501353536QvR_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=4SHk0115209",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Nabil Ahamed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Nabil%20Ahamed%20Software%20Chennai",
+    "bio": "I am glad you are interested in my profile. In terms of education, I have completed Master..."
+  },
+  {
+    "id": "5SH43193758",
+    "displayId": "SH43193758",
+    "name": "Mohamedyunus Jailavudeen",
+    "age": 27,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2024/11/17/5SH43193758-0359172570427077674-Male_dl6tWYMoCURmFndA_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=5SH43193758",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamedyunus Jailavudeen • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamedyunus%20Jailavudeen%20Software%20Chennai",
+    "bio": "It gives me immense pleasure to introduce myself. I have a flexible, open-minded ..."
+  },
+  {
+    "id": "kSHx4011548",
+    "displayId": "SHx4011548",
+    "name": "Mohamed Shafiq",
+    "age": 27,
+    "height": "6' 1\"",
+    "location": "Chennai / Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/07/05/kSHx4011548-2996681469019322237-Male_XXYL88N9Gu7JU1vv_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=kSHx4011548",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Shafiq • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Shafiq%20Software%20Chennai",
+    "bio": "I'm looking for someone who is understanding , responsible, respectful, and values family. I believ..."
+  },
+  {
+    "id": "7SHy5731208",
+    "displayId": "SHy5731208",
+    "name": "Riyaz Dawoodali",
+    "age": 28,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/23/7SHy5731208-1795424036014903033V2X_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=7SHy5731208",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Riyaz Dawoodali • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Riyaz%20Dawoodali%20Software%20Chennai",
+    "bio": "Hello, I'm glad you are interested in my brother's profile. He has completed his B.E / B.Te..."
+  },
+  {
+    "id": "1SH60190542",
+    "displayId": "SH60190542",
+    "name": "Mohammad Irshath",
+    "age": 28,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/11/05/1SH60190542-17938464259561922830YF_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=1SH60190542",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammad Irshath • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammad%20Irshath%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my self. I have completed my BCA. My optimisti..."
+  },
+  {
+    "id": "5SH11432086",
+    "displayId": "SH11432086",
+    "name": "Abdul Rahman",
+    "age": 28,
+    "height": "6' 1\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2025/09/04/5SH11432086-1202905598555856811-Male_NOge7rTkPTpBbg1z_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=5SH11432086",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdul Rahman • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdul%20Rahman%20Software%20Chennai",
+    "bio": "Hello, here is a quick introduction about my brother.He has completed his B.E / B.Tech. He is..."
+  },
+  {
+    "id": "cSHx0243564",
+    "displayId": "SHx0243564",
+    "name": "Arif Reyas",
+    "age": 28,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/05/01/cSHx0243564-6981150330757107885-Male_Fzo0x4AUJtLWdoXc_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=cSHx0243564",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Arif Reyas • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Arif%20Reyas%20Software%20Chennai",
+    "bio": "Our son is a sincere, career-focused individual whose priorities have always been his personal..."
+  },
+  {
+    "id": "kSH78815632",
+    "displayId": "SH78815632",
+    "name": "Mohamed Hashim",
+    "age": 28,
+    "height": "5' 6\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2025/06/29/kSH78815632-3744058538906381924-Male_uzCBzsdChhyDfM6b_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=kSH78815632",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Hashim • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Hashim%20Software%20Chennai",
+    "bio": "It feels good to introduce myself. In terms of education, I have completed my Bachelors in ..."
+  },
+  {
+    "id": "mSHg0073466",
+    "displayId": "SHg0073466",
+    "name": "Umar Shareef",
+    "age": 28,
+    "height": "6' 2\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2026/06/25/mSHg0073466-3095635939643446493-Male_dSEch70MXhJRgI6Q_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=mSHg0073466",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Umar Shareef • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Umar%20Shareef%20Software%20Chennai",
+    "bio": "I am looking for a suitable partner for my son. We would want a match who is respectful of el..."
+  },
+  {
+    "id": "nSH36483058",
+    "displayId": "SH36483058",
+    "name": "Shameem Afridi",
+    "age": 28,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "MCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 78,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Visible Photo ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2025/07/28/nSH36483058-3959937360317984279-Male_3lSmyLbP1qXxJrob_250X310.jpg",
+    "photoBlurred": false,
+    "complexionNote": "Visible photo on search card",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=nSH36483058",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Shameem Afridi • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Shameem%20Afridi%20Software%20Chennai",
+    "bio": "I am looking for a suitable partner for my brother. He has completed his MCA. He is focuse..."
+  },
+  {
+    "id": "aSHj5867244",
+    "displayId": "SHj5867244",
+    "name": "Mohammed Ibrahim",
+    "age": 25,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=aSHj5867244",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Ibrahim • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Ibrahim%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my son.He has completed his B.E / B.Tech. He is focused a..."
+  },
+  {
+    "id": "6SHj5969627",
+    "displayId": "SHj5969627",
+    "name": "SHj5969627",
+    "age": 25,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Master's Degree",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=6SHj5969627",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search SHj5969627 • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=SHj5969627%20Software%20Chennai",
+    "bio": "I am a Masters in Engineering. On the educational front, I have always had a good academic reco..."
+  },
+  {
+    "id": "9SHf9164343",
+    "displayId": "SHf9164343",
+    "name": "Meeran Sahib",
+    "age": 25,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=9SHf9164343",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Meeran Sahib • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Meeran%20Sahib%20Software%20Chennai",
+    "bio": "Thank you for showing interest in my profile. Here are a few things about me. As far as my edu..."
+  },
+  {
+    "id": "1SHf0490391",
+    "displayId": "SHf0490391",
+    "name": "Mohammed Arsac",
+    "age": 25,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 25 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=1SHf0490391",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Arsac • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Arsac%20Software%20Chennai",
+    "bio": "Please Dont Contact Me before texting and accepting photo request Note - Planning to get marri..."
+  },
+  {
+    "id": "5SH21037167",
+    "displayId": "SH21037167",
+    "name": "Habib Rahman",
+    "age": 26,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=5SH21037167",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Habib Rahman • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Habib%20Rahman%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my son.He has completed his B.E / B.Tech. His optimistic ..."
+  },
+  {
+    "id": "ESH52136052",
+    "displayId": "SH52136052",
+    "name": "Ahmed Ansari",
+    "age": 26,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=ESH52136052",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Ahmed Ansari • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Ahmed%20Ansari%20Software%20Chennai",
+    "bio": "I am looking for a suitable partner for my brother.He has completed his BCA. When it comes to his ca..."
+  },
+  {
+    "id": "eSH48369260",
+    "displayId": "SH48369260",
+    "name": "Mohaideen Rahamadhullah",
+    "age": 26,
+    "height": "5' 4\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=eSH48369260",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohaideen Rahamadhullah • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohaideen%20Rahamadhullah%20Software%20Chennai",
+    "bio": "We are looking for a suitable partner for our son. He has completed his B.E./B.Tech and is known for..."
+  },
+  {
+    "id": "6SHr3657793",
+    "displayId": "SHr3657793",
+    "name": "Mohammed Rafiq",
+    "age": 26,
+    "height": "5' 9\"",
+    "location": "Chennai / Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "No photo uploaded (Request a Photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=6SHr3657793",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohammed Rafiq • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohammed%20Rafiq%20Software%20Chennai",
+    "bio": "Hi, I've put up this profile on behalf of my son. He has completed his BCA. His optimistic personali..."
+  },
+  {
+    "id": "mSHk8625298",
+    "displayId": "SHk8625298",
+    "name": "Shameem Basith",
+    "age": 26,
+    "height": "5' 11\"",
+    "location": "Chennai / Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=mSHk8625298",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Shameem Basith • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Shameem%20Basith%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my brother. He has completed his B.E / B.Tech. When it c..."
+  },
+  {
+    "id": "CSH06655649",
+    "displayId": "SH06655649",
+    "name": "Mohaideen Rahamadhullah",
+    "age": 26,
+    "height": "5' 6\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=CSH06655649",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohaideen Rahamadhullah • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohaideen%20Rahamadhullah%20Software%20Chennai",
+    "bio": "Hello, here is a little bit about my son. He has completed his B.E / B.Tech. His o..."
+  },
+  {
+    "id": "jSH80972834",
+    "displayId": "SH80972834",
+    "name": "Althowheed Ahmed",
+    "age": 26,
+    "height": "5' 6\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=jSH80972834",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Althowheed Ahmed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Althowheed%20Ahmed%20Software%20Chennai",
+    "bio": "Glad you'd like to know me better. I have a flexible, open-minded and progressive mindset...."
+  },
+  {
+    "id": "NSH69391757",
+    "displayId": "SH69391757",
+    "name": "Hameed Fahideen",
+    "age": 26,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "No photo uploaded (Request a Photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=NSH69391757",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Hameed Fahideen • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Hameed%20Fahideen%20Software%20Chennai",
+    "bio": "Here are a few things about myself that I would love to share. Regarding my education, I h..."
+  },
+  {
+    "id": "tSH07918885",
+    "displayId": "SH07918885",
+    "name": "Nazu Rulla",
+    "age": 26,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=tSH07918885",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Nazu Rulla • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Nazu%20Rulla%20Software%20Chennai",
+    "bio": "I believe marriage is built on love, trust, and understanding. I am looking for a caring and r..."
+  },
+  {
+    "id": "GSHy8729013",
+    "displayId": "SHy8729013",
+    "name": "Thajvar Usman",
+    "age": 26,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 26 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=GSHy8729013",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Thajvar Usman • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Thajvar%20Usman%20Software%20Chennai",
+    "bio": "Hello, here is a little bit about my son.He has completed his BCA degree and additional cours..."
+  },
+  {
+    "id": "3SHu2305758",
+    "displayId": "SHu2305758",
+    "name": "Sheik Mohideen",
+    "age": 27,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=3SHu2305758",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Sheik Mohideen • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Sheik%20Mohideen%20Software%20Chennai",
+    "bio": "I am a simple, responsible and family-oriented person with a positive outlook towards life. I am cur..."
+  },
+  {
+    "id": "1SH60135348",
+    "displayId": "SH60135348",
+    "name": "Muhammed Ibrahim",
+    "age": 27,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=1SH60135348",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Muhammed Ibrahim • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Muhammed%20Ibrahim%20Software%20Chennai",
+    "bio": "My son is a Software professional with a Bachelor's of Engineering degree (ECE). Currently w..."
+  },
+  {
+    "id": "ySH32260713",
+    "displayId": "SH32260713",
+    "name": "Abdul Khadher",
+    "age": 27,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.Sc Computer Science",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=ySH32260713",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdul Khadher • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdul%20Khadher%20Software%20Chennai",
+    "bio": "Hello, I'm glad you are interested in my son's profile.He has completed his BSc - Computer S..."
+  },
+  {
+    "id": "RSHa2256986",
+    "displayId": "SHa2256986",
+    "name": "Md Akkim",
+    "age": 27,
+    "height": "5' 10\"",
+    "location": "Needamangalam / Chennai",
+    "community": "Muslim, Sunni",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "No photo uploaded (Request a Photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=RSHa2256986",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Md Akkim • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Md%20Akkim%20Software%20Chennai",
+    "bio": "Hi, I've put up this profile on behalf of my son. He has completed his B.Eng (Hons). As pare..."
+  },
+  {
+    "id": "0SH29888741",
+    "displayId": "SH29888741",
+    "name": "Aqelmohammed Saleem",
+    "age": 27,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=0SH29888741",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Aqelmohammed Saleem • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Aqelmohammed%20Saleem%20Software%20Chennai",
+    "bio": "Hello, here is a quick introduction about my son. He is currently living in Chennai. W..."
+  },
+  {
+    "id": "rSHd3048091",
+    "displayId": "SHd3048091",
+    "name": "Salman Hussain",
+    "age": 27,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=rSHd3048091",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Salman Hussain • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Salman%20Hussain%20Software%20Chennai",
+    "bio": "Hi, I've put up this profile on behalf of my relative. He has completed his B.E / B.Tech...."
+  },
+  {
+    "id": "8SHc5159864",
+    "displayId": "SHc5159864",
+    "name": "Riyaz Ahamed",
+    "age": 27,
+    "height": "5' 5\"",
+    "location": "Chennai / Mudukulathur",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Master's Degree",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "No photo uploaded (Request a Photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=8SHc5159864",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Riyaz Ahamed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Riyaz%20Ahamed%20Software%20Chennai",
+    "bio": "Glad you'd like to know me better. In terms of education, I have completed my Masters in ..."
+  },
+  {
+    "id": "KSH23248287",
+    "displayId": "SH23248287",
+    "name": "Abdulla Isshath",
+    "age": 27,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=KSH23248287",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Abdulla Isshath • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Abdulla%20Isshath%20Software%20Chennai",
+    "bio": "Glad you're here. I graduated in Engineering from a renowned institution. Although I hav..."
+  },
+  {
+    "id": "fSH71861145",
+    "displayId": "SH71861145",
+    "name": "Sheik Mohideen",
+    "age": 27,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=fSH71861145",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Sheik Mohideen • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Sheik%20Mohideen%20Software%20Chennai",
+    "bio": "I am a simple, responsible and family-oriented person with a positive outlook towards life...."
+  },
+  {
+    "id": "JSH66500207",
+    "displayId": "SH66500207",
+    "name": "Niyamathullah Abdulkhader",
+    "age": 27,
+    "height": "5' 4\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=JSH66500207",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Niyamathullah Abdulkhader • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Niyamathullah%20Abdulkhader%20Software%20Chennai",
+    "bio": "Hello, I'm glad you are interested in my relative's profile. He has completed hi..."
+  },
+  {
+    "id": "PSH82583747",
+    "displayId": "SH82583747",
+    "name": "Sindha Pari",
+    "age": 27,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=PSH82583747",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Sindha Pari • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Sindha%20Pari%20Software%20Chennai",
+    "bio": "I'm a software professional, an honest and hardworking person who believes in keeping life sim..."
+  },
+  {
+    "id": "oSHc3235709",
+    "displayId": "SHc3235709",
+    "name": "Mohamedwasim Akram",
+    "age": 27,
+    "height": "5' 6\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 27 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=oSHc3235709",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamedwasim Akram • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamedwasim%20Akram%20Software%20Chennai",
+    "bio": "Hi, I've put up this profile on behalf of my brother.He has completed his B.Eng. He is ..."
+  },
+  {
+    "id": "zSH67024066",
+    "displayId": "SH67024066",
+    "name": "Amirsyed Niyaz",
+    "age": 28,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=zSH67024066",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Amirsyed Niyaz • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Amirsyed%20Niyaz%20Software%20Chennai",
+    "bio": "Hello, here is a quick introduction about my son. He has completed his B.E / B.Tech. As parents, we..."
+  },
+  {
+    "id": "NSH37983071",
+    "displayId": "SH37983071",
+    "name": "Azman Salih",
+    "age": 28,
+    "height": "5' 11\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Engineer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "MBA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2025/11/23/NSH37983071-5767089291171970003-Male_Q5iU5zJttBJorLRO_250X310_blur.jpg",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected / blurred (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=NSH37983071",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Azman Salih • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Azman%20Salih%20Software%20Chennai",
+    "bio": "My son Azman was born and raised in Coimbatore. He is working as a software professional in Chennai...."
+  },
+  {
+    "id": "cSH70457854",
+    "displayId": "SH70457854",
+    "name": "Mohamedsheik Dawoodm",
+    "age": 28,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=cSH70457854",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamedsheik Dawoodm • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamedsheik%20Dawoodm%20Software%20Chennai",
+    "bio": "I'm Sheik Dawood, an enthusiastic Software Developer with a zest for life and a curios..."
+  },
+  {
+    "id": "cSHv3355660",
+    "displayId": "SHv3355660",
+    "name": "SHv3355660",
+    "age": 28,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=cSHv3355660",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search SHv3355660 • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=SHv3355660%20Software%20Chennai",
+    "bio": "Allow me to introduce myself. As a person, I am caring and have a strong sense of belonging tow..."
+  },
+  {
+    "id": "2SH82840713",
+    "displayId": "SH82840713",
+    "name": "Riyaz Dawoodali",
+    "age": 28,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "No photo uploaded (Request a Photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=2SH82840713",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Riyaz Dawoodali • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Riyaz%20Dawoodali%20Software%20Chennai",
+    "bio": "Hello, I'm glad you are interested in my brother's profile. He has completed his B.E / B.T..."
+  },
+  {
+    "id": "MSH01379687",
+    "displayId": "SH01379687",
+    "name": "Mohamed Riyazali",
+    "age": 28,
+    "height": "5' 7\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "BCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=MSH01379687",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Riyazali • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Riyazali%20Software%20Chennai",
+    "bio": "Hi, I've put up this profile on behalf of my son. He has completed his BCA. His optimist..."
+  },
+  {
+    "id": "1SH32659898",
+    "displayId": "SH32659898",
+    "name": "Nafees Ahamed",
+    "age": 28,
+    "height": "5' 6\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Sunni",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=1SH32659898",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Nafees Ahamed • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Nafees%20Ahamed%20Software%20Chennai",
+    "bio": "Glad you're here. As far as my education is concerned, I have obtained a Bachelors degree. I ..."
+  },
+  {
+    "id": "RSH17857501",
+    "displayId": "SH17857501",
+    "name": "Mohamed Mufasil",
+    "age": 28,
+    "height": "6' 0\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=RSH17857501",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Mufasil • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Mufasil%20Software%20Chennai",
+    "bio": "I am looking for a suitable partner for my son. He has completed his B.E / B.Tech. Working ..."
+  },
+  {
+    "id": "4SHk8500357",
+    "displayId": "SHk8500357",
+    "name": "Mohamed Musthak",
+    "age": 28,
+    "height": "5' 6\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=4SHk8500357",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Musthak • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Musthak%20Software%20Chennai",
+    "bio": "Here are few things you need to know about me. I have completed Bachelors. Currently, I am..."
+  },
+  {
+    "id": "8SH20281318",
+    "displayId": "SH20281318",
+    "name": "Sajidh Ahmedkareem",
+    "age": 28,
+    "height": "5' 5\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others) — LTI Mindtree",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=8SH20281318",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Sajidh Ahmedkareem • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Sajidh%20Ahmedkareem%20Software%20Chennai",
+    "bio": "Sajidh Ahmed Kareem has BE (Computer Science) qualification and employed with LTiMindt..."
+  },
+  {
+    "id": "nSHn6149755",
+    "displayId": "SHn6149755",
+    "name": "Rasith Rasin",
+    "age": 28,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "B.E / B.Tech",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=nSHn6149755",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Rasith Rasin • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Rasith%20Rasin%20Software%20Chennai",
+    "bio": "Hello, here is a little thing about my brother.He has completed his B.E / B.Tech. He is very..."
+  },
+  {
+    "id": "ySH02383712",
+    "displayId": "SH02383712",
+    "name": "Mohamed Riyas",
+    "age": 28,
+    "height": "5' 9\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Self / Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Photo Protected",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "https://img3.shaadi.com/2025/07/19/ySH02383712-1036533325372331618-Male_pq7ctiKAX3gecVqQ_250X310_blur.jpg",
+    "photoBlurred": true,
+    "complexionNote": "Photo protected / blurred (Visible on Accept)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=ySH02383712",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Mohamed Riyas • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Mohamed%20Riyas%20Software%20Chennai",
+    "bio": "currently I am working in Chennai as a software developer. I prefer home-cooked meals and am a ..."
+  },
+  {
+    "id": "3SH96428499",
+    "displayId": "SH96428499",
+    "name": "Shameem Afridi",
+    "age": 28,
+    "height": "5' 10\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Developer / Programmer",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "MCA",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=3SH96428499",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Shameem Afridi • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Shameem%20Afridi%20Software%20Chennai",
+    "bio": "It is a pleasure sharing a few words about my son.He has completed his MCA. He is focused ..."
+  },
+  {
+    "id": "BSH42709530",
+    "displayId": "SH42709530",
+    "name": "Yazar Arafath",
+    "age": 28,
+    "height": "5' 8\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Lebbai",
+    "role": "Software Professional (Others)",
+    "company": "IT Company (Chennai)",
+    "futureProof": true,
+    "futureTag": "IT & Software",
+    "education": "Engineering / IT Graduate",
+    "college": "See Shaadi Profile",
+    "salary": "INR 7 Lakh+ (Search Filter)",
+    "salaryRank": 7.5,
+    "familyIncome": "See Shaadi Profile",
+    "namaz": "Check Shaadi Profile for Namaz details",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Family",
+    "matchPct": 74,
+    "matchReasons": [
+      "Chennai Search ✓",
+      "Age 28 (≤28) ✓",
+      "IT & Software ✓",
+      "₹7L+ Search Filter ✓",
+      "Open Profile for 5x Namaz"
+    ],
+    "photo": "",
+    "photoBlurred": false,
+    "complexionNote": "Open Shaadi profile for photo & details",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=BSH42709530",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Yazar Arafath • Chennai IT",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Yazar%20Arafath%20Software%20Chennai",
+    "bio": "I am looking for a suitable partner for my son. He is currently living in Chennai. His optimisti..."
+  },
+  {
+    "id": "7SHu0309931",
+    "displayId": "SHu0309931",
+    "name": "Tariq Mohamed",
+    "age": 27,
+    "height": "6' 1\"",
+    "location": "Chennai, Tamil Nadu",
+    "community": "Muslim, Rowther",
+    "role": "Software Professional",
+    "company": "Ernst & Young (EY)",
+    "futureProof": true,
+    "futureTag": "Big-4 Tech Consulting",
+    "education": "B.E / B.Tech",
+    "college": "Anna University, Chennai",
+    "salary": "Not Specified",
+    "salaryRank": 0,
+    "familyIncome": "High (30–70 Lakhs)",
+    "namaz": "Not listed in Background",
+    "namazTier": "other",
+    "hasGreeting": false,
+    "managedBy": "Parent",
+    "matchPct": 70,
+    "matchReasons": [
+      "Chennai ✓",
+      "Age 27 (≤28) ✓",
+      "EY Software ✓",
+      "Income & Namaz not listed (−26)"
+    ],
+    "photo": "https://img3.shaadi.com/2026/09/10/7SHu0309931-1789058977915280238lCn_450X600.webp",
+    "photoBlurred": false,
+    "complexionNote": "Not specified on Shaadi (Visible verified photo)",
+    "shaadiUrl": "https://my.muslimshaadi.in/profile?profileid=7SHu0309931",
+    "linkedinStatus": "search",
+    "linkedinLabel": "Search LinkedIn",
+    "linkedinNote": "Search Tariq Mohamed • EY Anna University Chennai",
+    "linkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Tariq%20Mohamed%20Ernst%20Young%20Chennai",
+    "bio": "Profile managed by parent. B.E./B.Tech from Anna University, Chennai; working as Software Professional at Ernst & Young. Balances modern and traditional values."
+  }
+];
+
+    const FAVORITES_KEY = "wedding_shortlist_favs_v1";
+    let favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]"));
+    let ACTIVE_PROFILES = [...PROFILES_DATA];
+
+    let state = {
+      view: window.innerWidth < 768 ? "reels" : "tile",
+      favOnly: false,
+      loadedLimit: BATCH_SIZE,
+      activeProfileId: null,
+      search: "",
+      namaz: "all",
+      salary: "all",
+      tech: "all",
+      age: "all",
+      sort: "match"
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+      el("favCount").textContent = favorites.size;
+    }
+
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast("Removed from Favorites");
+      } else {
+        favorites.add(id);
+        showToast("Added to Favorites ❤️");
+      }
+      saveFavorites();
+      render();
+      if (state.activeProfileId === id) {
+        updateDrawerFavBtn(id);
+      }
+    }
+
+    function getFilteredProfiles() {
+      let list = ACTIVE_PROFILES.filter((p) => {
+        if (state.favOnly && !favorites.has(p.id)) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          const hay = `${p.name} ${p.displayId} ${p.company} ${p.role} ${p.college} ${p.bio}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (state.namaz === "5x" && p.namazTier !== "5x") return false;
+        if (state.namaz === "greeting" && !p.hasGreeting) return false;
+        if (state.namaz === "other" && p.namazTier === "5x") return false;
+        if (state.salary === "10plus" && p.salaryRank < 10) return false;
+        if (state.salary === "7to10" && (p.salaryRank < 7 || p.salaryRank >= 10)) return false;
+        if (state.tech === "future" && !p.futureProof) return false;
+        if (state.age === "26" && p.age > 26) return false;
+        if (state.age === "27-28" && (p.age < 27 || p.age > 28)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "namaz") {
+          const na = a.namazTier === "5x" ? 1 : 0;
+          const nb = b.namazTier === "5x" ? 1 : 0;
+          if (nb !== na) return nb - na;
+          return b.matchPct - a.matchPct;
+        }
+        if (state.sort === "salary") return b.salaryRank - a.salaryRank || b.matchPct - a.matchPct;
+        if (state.sort === "age") return a.age - b.age || b.matchPct - a.matchPct;
+        return b.matchPct - a.matchPct;
+      });
+
+      return list;
+    }
+
+    function matchBadgeClass(pct) {
+      if (pct >= 90) return "match-high";
+      if (pct >= 80) return "match-mid";
+      return "match-low";
+    }
+
+    function initials(name) {
+      return name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+    }
+
+    function copyIntroMessage(p, event) {
+      if (event) event.stopPropagation();
+      const msg = `Assalamu Alaikum ${p.name}, we came across your profile (${p.displayId}) and liked your background at ${p.company} and Islamic values. If interested, we would be happy to connect and take this forward with family.`;
+      navigator.clipboard?.writeText(msg).then(
+        () => showToast("Intro message copied — paste in Shaadi Chat!"),
+        () => showToast("Copy failed — open Shaadi profile directly.")
+      );
+    }
+
+    function renderMediaTag(p) {
+      if (!p.photo) {
+        return `<div class="photo-fallback" style="display:grid;">${initials(p.name)}</div>`;
+      }
+      return `<img src="${p.photo}" alt="${p.name}" loading="lazy" class="${p.photoBlurred ? "blurred-photo" : ""}"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+              <div class="photo-fallback">${initials(p.name)}</div>`;
+    }
+
+    function buildCardHTML(p) {
+      const isFav = favorites.has(p.id);
+      return `
+        <article class="profile-card" data-id="${p.id}">
+          <div class="card-media" onclick="openDrawer('${p.id}')">
+            ${renderMediaTag(p)}
+            <div class="media-gradient"></div>
+            <div class="media-top">
+              <span class="match-badge ${matchBadgeClass(p.matchPct)}">${p.matchPct}% Match</span>
+              <button class="heart-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite('${p.id}', event)" title="Favorite">
+                ${isFav ? "❤️" : "🤍"}
+              </button>
+            </div>
+            <div class="media-bottom">
+              <div style="font-size:17px; font-weight:700;">${p.name} <span style="font-size:12px; opacity:0.85; font-weight:500;">(${p.displayId})</span></div>
+              <div style="font-size:12px; opacity:0.9;">${p.age} yrs • ${p.height} • ${p.location}</div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="chip-row">
+              ${p.namazTier === "5x" ? `<span class="chip chip-green">🕌 5x Namaz</span>` : `<span class="chip chip-gold">🕌 ${p.namaz.split(",")[0]}</span>`}
+              ${p.hasGreeting ? `<span class="chip chip-green">Assalamu Alaikum</span>` : ""}
+              ${p.futureProof ? `<span class="chip">💻 ${p.futureTag}</span>` : ""}
+              ${p.photoBlurred ? `<span class="chip chip-gold">🔒 Photo on Accept</span>` : ""}
+            </div>
+
+            <div class="meta-line">
+              <div><strong>${p.role}</strong> @ ${p.company}</div>
+              <div class="meta-muted">🎓 ${p.education} — ${p.college}</div>
+              <div>💰 <strong>${p.salary}</strong></div>
+            </div>
+
+            <div class="card-actions">
+              <button class="action-btn action-primary" onclick="openDrawer('${p.id}')">More Details →</button>
+              <a class="action-btn action-shaadi" href="${p.shaadiUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Shaadi / Chat ↗</a>
+              <a class="action-btn chip-li" href="${p.linkedinUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                ${p.linkedinStatus === "directory" ? "in ✓ Match" : "in Search"} ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildReelHTML(p, idx, total) {
+      const isFav = favorites.has(p.id);
+      return `
+        <div class="reel-slide" data-id="${p.id}">
+          <div class="reel-frame" onclick="openDrawer('${p.id}')">
+            ${renderMediaTag(p)}
+            <div class="reel-scrim"></div>
+
+            <div class="reel-top">
+              <span class="match-badge ${matchBadgeClass(p.matchPct)}">${p.matchPct}% Match</span>
+              <span class="chip" style="background:rgba(15,23,42,0.75); color:#fff; border-color:rgba(255,255,255,0.2);">
+                ${p.displayId} • ${idx + 1}/${total}
+              </span>
+            </div>
+
+            <div class="reel-rail" onclick="event.stopPropagation()">
+              <button class="rail-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite('${p.id}', event)" title="Favorite">
+                ${isFav ? "❤️" : "🤍"}
+              </button>
+              <div class="rail-label">Fav</div>
+
+              <a class="rail-btn" href="${p.shaadiUrl}" target="_blank" rel="noopener noreferrer" title="Open on Shaadi.com">💬</a>
+              <div class="rail-label">Shaadi</div>
+
+              <a class="rail-btn" style="background:rgba(10,102,194,0.88)" href="${p.linkedinUrl}" target="_blank" rel="noopener noreferrer" title="${p.linkedinNote}">in</a>
+              <div class="rail-label">${p.linkedinStatus === "directory" ? "in ✓" : "LinkedIn"}</div>
+
+              <button class="rail-btn" onclick="openDrawer('${p.id}')" title="More Details">ℹ️</button>
+              <div class="rail-label">Details</div>
+            </div>
+
+            <div class="reel-overlay">
+              <div class="chip-row">
+                ${p.namazTier === "5x" ? `<span class="chip chip-green">🕌 5x Namaz</span>` : `<span class="chip chip-gold">🕌 ${p.namaz.split(",")[0]}</span>`}
+                ${p.hasGreeting ? `<span class="chip chip-green">Assalamu Alaikum</span>` : ""}
+                <span class="chip" style="background:rgba(15,23,42,0.7); color:#fff;">💰 ${p.salary}</span>
+              </div>
+              <div class="reel-name">${p.name}, ${p.age}</div>
+              <div class="reel-sub">${p.height} • ${p.location} • ${p.role} at <strong>${p.company}</strong></div>
+              <div class="reel-bio">${p.bio}</div>
+              <div class="tap-hint">Tap photo for full bio & LinkedIn / Shaadi details → • Swipe up for next ↑</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateDrawerFavBtn(id) {
+      const btn = el("drawerFavBtn");
+      const saved = favorites.has(id);
+      btn.textContent = saved ? "❤️" : "🤍";
+      btn.classList.toggle("saved", saved);
+    }
+
+    function openDrawer(id) {
+      const p = ACTIVE_PROFILES.find((x) => x.id === id);
+      if (!p) return;
+      state.activeProfileId = id;
+      el("drawerTitle").textContent = `${p.name} (${p.displayId})`;
+      updateDrawerFavBtn(id);
+      el("drawerFavBtn").onclick = (e) => toggleFavorite(id, e);
+
+      el("drawerBody").innerHTML = `
+        <div style="display:flex; gap:12px; align-items:center;">
+          ${p.photo
+            ? `<img src="${p.photo}" alt="${p.name}" style="width:88px; height:112px; object-fit:cover; border-radius:12px; border:1px solid var(--border); ${p.photoBlurred ? "filter:blur(5px);" : ""}" onerror="this.style.display='none'" />`
+            : `<div style="width:88px; height:112px; border-radius:12px; border:1px solid var(--border); display:grid; place-items:center; background:#1e293b; color:#cbd5e1; font-size:24px; font-weight:700;">${initials(p.name)}</div>`
+          }
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="match-badge ${matchBadgeClass(p.matchPct)}">${p.matchPct}% Match</span>
+              <span class="chip">${p.displayId}</span>
+            </div>
+            <div style="font-size:17px; font-weight:700;">${p.name}</div>
+            <div class="meta-muted">${p.age} yrs • ${p.height} • ${p.community}</div>
+            <div class="meta-muted">📍 ${p.location}</div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Match Breakdown</h4>
+          <div class="chip-row">
+            ${p.matchReasons.map((r) => `<span class="chip ${r.includes("✓") ? "chip-green" : "chip-gold"}">${r}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Career, Income & Religious Practice</h4>
+          <div class="kv-grid">
+            <div><div class="kv-label">Role</div><div class="kv-val">${p.role}</div></div>
+            <div><div class="kv-label">Company</div><div class="kv-val">${p.company}</div></div>
+            <div><div class="kv-label">Annual Income</div><div class="kv-val">${p.salary}</div></div>
+            <div><div class="kv-label">Family Status</div><div class="kv-val">${p.familyIncome}</div></div>
+            <div><div class="kv-label">Education</div><div class="kv-val">${p.education}</div></div>
+            <div><div class="kv-label">College</div><div class="kv-val">${p.college}</div></div>
+            <div><div class="kv-label">Namaz / Ibadah</div><div class="kv-val">${p.namaz}</div></div>
+            <div><div class="kv-label">Photo / Complexion</div><div class="kv-val">${p.complexionNote}</div></div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h4>About / Bio (Managed by ${p.managedBy})</h4>
+          <p style="margin:0; font-size:13px; line-height:1.55;">${p.bio}</p>
+        </div>
+
+        <div class="drawer-section">
+          <h4>LinkedIn & Shaadi Actions (Balance Safe)</h4>
+          <p class="meta-muted" style="margin:0 0 10px;">
+            ${p.linkedinNote}. Contact number & email remain hidden on Shaadi.com until you click <em>View Contact</em> yourself (0 of your 98 balance used here).
+          </p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a class="action-btn action-primary" href="${p.shaadiUrl}" target="_blank" rel="noopener noreferrer">
+              Open Profile & Chat on Shaadi.com (${p.displayId}) ↗
+            </a>
+            <a class="action-btn chip-li" href="${p.linkedinUrl}" target="_blank" rel="noopener noreferrer">
+              ${p.linkedinLabel} ↗
+            </a>
+            <button class="action-btn" onclick="copyIntroMessage(ACTIVE_PROFILES.find(x=>x.id==='${p.id}'), event)">
+              📋 Copy "Assalamu Alaikum" Intro Message
+            </button>
+          </div>
+        </div>
+      `;
+
+      el("detailBackdrop").classList.add("open");
+      el("detailDrawer").classList.add("open");
+      el("detailDrawer").setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      state.activeProfileId = null;
+      el("detailBackdrop").classList.remove("open");
+      el("detailDrawer").classList.remove("open");
+      el("detailDrawer").setAttribute("aria-hidden", "true");
+    }
+
+    function render() {
+      const filtered = getFilteredProfiles();
+      const visible = filtered.slice(0, state.loadedLimit);
+
+      el("btnReels").classList.toggle("active", state.view === "reels");
+      el("btnTile").classList.toggle("active", state.view === "tile");
+      el("btnList").classList.toggle("active", state.view === "list");
+      el("btnFavFilter").classList.toggle("fav-active", state.favOnly);
+
+      const reelsEl = el("reelsView");
+      const stdEl = el("standardMain");
+      document.body.classList.toggle("reels-mode", state.view === "reels");
+
+      if (state.view === "reels") {
+        const prevScroll = reelsEl.scrollTop;
+        reelsEl.classList.add("active");
+        stdEl.style.display = "none";
+        reelsEl.innerHTML = visible.length
+          ? visible.map((p, i) => buildReelHTML(p, i, filtered.length)).join("")
+          : `<div style="height:100%; display:grid; place-items:center; color:#cbd5e1; padding:24px; text-align:center;">No profiles match the active filters. Try resetting filters or turning off Favorites-only.</div>`;
+
+        if (filtered.length > visible.length) {
+          reelsEl.insertAdjacentHTML(
+            "beforeend",
+            `<div class="reel-slide" id="reelLoadSlide" style="align-items:center; color:#fff; flex-direction:column; gap:12px;">
+              <div>Loaded ${visible.length} of ${filtered.length} profiles</div>
+              <button class="pill-btn active" onclick="loadNextBatch()">Load Next 10 Profiles ↓</button>
+            </div>`
+          );
+        }
+        if (prevScroll > 0) reelsEl.scrollTop = prevScroll;
+      } else {
+        reelsEl.classList.remove("active");
+        stdEl.style.display = "block";
+        const container = el("cardsContainer");
+        container.className = state.view === "list" ? "list-view" : "grid-view";
+        container.innerHTML = visible.length
+          ? visible.map(buildCardHTML).join("")
+          : `<div style="padding:32px; text-align:center; background:var(--card); border:1px solid var(--border); border-radius:16px;">No profiles match the current filters.</div>`;
+
+        el("resultMeta").textContent = `Showing ${visible.length} of ${filtered.length} matching profiles (${ACTIVE_PROFILES.length} total available)`;
+        const hasMore = filtered.length > visible.length;
+        el("btnLoadMore").style.display = hasMore ? "inline-flex" : "none";
+        el("lazyHint").textContent = hasMore
+          ? `${filtered.length - visible.length} more profile(s) ready — scroll down to lazy-load.`
+          : `All ${filtered.length} matching profiles loaded.`;
+      }
+    }
+
+    function loadNextBatch() {
+      const filtered = getFilteredProfiles();
+      if (state.loadedLimit >= filtered.length) return;
+      const prevLimit = state.loadedLimit;
+      state.loadedLimit = Math.min(filtered.length, state.loadedLimit + BATCH_SIZE);
+      const added = filtered.slice(prevLimit, state.loadedLimit);
+
+      if (state.view === "reels") {
+        const reelsEl = el("reelsView");
+        const placeholder = el("reelLoadSlide");
+        if (placeholder) placeholder.remove();
+        reelsEl.insertAdjacentHTML(
+          "beforeend",
+          added.map((p, idx) => buildReelHTML(p, prevLimit + idx, filtered.length)).join("")
+        );
+        if (filtered.length > state.loadedLimit) {
+          reelsEl.insertAdjacentHTML(
+            "beforeend",
+            `<div class="reel-slide" id="reelLoadSlide" style="align-items:center; color:#fff; flex-direction:column; gap:12px;">
+              <div>Loaded ${state.loadedLimit} of ${filtered.length} profiles</div>
+              <button class="pill-btn active" onclick="loadNextBatch()">Load Next 10 Profiles ↓</button>
+            </div>`
+          );
+        }
+      } else {
+        const container = el("cardsContainer");
+        container.insertAdjacentHTML("beforeend", added.map(buildCardHTML).join(""));
+        el("resultMeta").textContent = `Showing ${state.loadedLimit} of ${filtered.length} matching profiles (${ACTIVE_PROFILES.length} total available)`;
+        const hasMore = filtered.length > state.loadedLimit;
+        el("btnLoadMore").style.display = hasMore ? "inline-flex" : "none";
+        el("lazyHint").textContent = hasMore
+          ? `${filtered.length - state.loadedLimit} more profile(s) ready — scroll down to lazy-load.`
+          : `All ${filtered.length} matching profiles loaded.`;
+      }
+    }
+
+    // Event Bindings
+    el("btnReels").onclick = () => { state.view = "reels"; render(); };
+    el("btnTile").onclick = () => { state.view = "tile"; render(); };
+    el("btnList").onclick = () => { state.view = "list"; render(); };
+    el("btnFavFilter").onclick = () => { state.favOnly = !state.favOnly; render(); };
+    el("btnFilters").onclick = () => el("filterPanel").classList.toggle("open");
+    el("btnTheme").onclick = () => document.body.classList.toggle("light");
+    el("btnLoadMore").onclick = loadNextBatch;
+    el("btnDrawerBack").onclick = closeDrawer;
+    el("detailBackdrop").onclick = closeDrawer;
+
+    el("btnResetFilters").onclick = () => {
+      state.search = ""; state.namaz = "all"; state.salary = "all";
+      state.tech = "all"; state.age = "all"; state.sort = "match"; state.favOnly = false;
+      el("fSearch").value = ""; el("fNamaz").value = "all"; el("fSalary").value = "all";
+      el("fTech").value = "all"; el("fAge").value = "all"; el("fSort").value = "match";
+      render();
+    };
+
+    el("btnExportFavs").onclick = () => {
+      const favList = ACTIVE_PROFILES.filter((p) => favorites.has(p.id));
+      const target = favList.length ? favList : ACTIVE_PROFILES.slice(0, 5);
+      const summary = target.map((p, i) =>
+        `${i + 1}. ${p.name} (${p.displayId}) — ${p.matchPct}% Match | ${p.age} yrs, ${p.height} | ${p.role} @ ${p.company} | ${p.salary} | ${p.namaz} | ${p.shaadiUrl}`
+      ).join("\n");
+      navigator.clipboard?.writeText(summary).then(
+        () => showToast(favList.length ? `Copied ${favList.length} Favorite(s) for Uncle!` : "Copied Top 5 Shortlist for Uncle!"),
+        () => showToast("Copy failed")
+      );
+    };
+
+    ["fSearch", "fNamaz", "fSalary", "fTech", "fAge", "fSort"].forEach((id) => {
+      el(id).addEventListener("input", (e) => {
+        const map = { fSearch: "search", fNamaz: "namaz", fSalary: "salary", fTech: "tech", fAge: "age", fSort: "sort" };
+        state[map[id]] = e.target.value;
+        state.loadedLimit = BATCH_SIZE;
+        render();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    // Lazy load on scroll to bottom in Tile / List views
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && state.view !== "reels") {
+        const filtered = getFilteredProfiles();
+        if (filtered.length > state.loadedLimit) {
+          loadNextBatch();
+        }
+      }
+    }, { rootMargin: "120px" });
+    observer.observe(el("lazySentinel"));
+
+    // Lazy load on vertical swipe near bottom in Reels view
+    el("reelsView").addEventListener("scroll", () => {
+      const r = el("reelsView");
+      if (r.scrollTop + r.clientHeight >= r.scrollHeight - 80) {
+        const filtered = getFilteredProfiles();
+        if (filtered.length > state.loadedLimit) {
+          loadNextBatch();
+        }
+      }
+    });
+
+    // Init: dynamically load profiles.json when hosted/served over HTTP, fallback to embedded PROFILES_DATA on file://
+    async function initApp() {
+      saveFavorites();
+      render();
+      if (location.protocol !== "file:") {
+        try {
+          const resp = await fetch("./profiles.json?t=" + Date.now(), { cache: "no-store" });
+          if (resp.ok) {
+            const json = await resp.json();
+            if (Array.isArray(json) && json.length) {
+              ACTIVE_PROFILES = json;
+              render();
+            }
+          }
+        } catch (_) {
+          // Keep embedded PROFILES_DATA fallback
+        }
+      }
+    }
+    initApp();
+  </script>
+</body>
+</html>
